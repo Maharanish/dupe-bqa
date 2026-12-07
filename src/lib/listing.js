@@ -1,22 +1,18 @@
 import { getBrand } from '../data/brands'
-import { getCategory } from '../data/catalog'
+import { categoryName } from '../data/catalog'
 import { sortAlphabetically } from './util'
 
 export const SORT_OPTIONS = [
   { value: '', label: 'Select' },
-  { value: 'newest', label: 'New Arrivals' },
-  { value: 'popular', label: 'Popularity' },
+  { value: 'newest', label: 'Latest' },
   { value: 'price-asc', label: 'Price: Low to High' },
   { value: 'price-desc', label: 'Price: High to Low' },
-  { value: 'discount', label: 'Discount' },
 ]
 
 const SORTERS = {
   newest: (first, second) => second.newness - first.newness,
-  popular: (first, second) => second.popularity - first.popularity,
   'price-asc': (first, second) => first.price - second.price,
   'price-desc': (first, second) => second.price - first.price,
-  discount: (first, second) => second.discount - first.discount,
 }
 
 export const sortProducts = (products, sortKey) =>
@@ -32,7 +28,7 @@ export const PRICE_BUCKETS = [
 // Each facet knows how to read a product's value and label it.
 export const FACETS = {
   brand: { title: 'Brand', valueOf: product => product.brandSlug, labelOf: slug => getBrand(slug)?.name ?? slug },
-  category: { title: 'Category', valueOf: product => product.categorySlug, labelOf: slug => getCategory(slug)?.name ?? slug },
+  category: { title: 'Category', valueOf: product => product.categorySlug, labelOf: categoryName },
   price: {
     title: 'Price',
     valueOf: product => PRICE_BUCKETS.find(bucket => bucket.test(product.price))?.key,

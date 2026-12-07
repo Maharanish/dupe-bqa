@@ -1,0 +1,1163 @@
+{
+ "women": {
+  "bar": [
+   "Makeup",
+   "Korea Town",
+   "Skin Care",
+   "Niche Fragrances",
+   "Arabic Fragrances",
+   "International Fragrances",
+   "Hair",
+   "Bath & Body",
+   "Eyewear",
+   "Contact Lenses",
+   "Apparel",
+   "Footwear",
+   "Sports",
+   "Derma Beauty",
+   "Electronics",
+   "Home & Living",
+   "Accessories",
+   "Watches"
+  ],
+  "categories": [
+   {
+    "name": "Makeup",
+    "children": [
+     {
+      "name": "Face",
+      "children": [
+       "Foundations",
+       "Face Primer",
+       "Highlighter & Luminizer",
+       "BB & CC Cream",
+       "Tinted Moisturizer",
+       "Blush & Tint",
+       "Bronzer",
+       "Contour",
+       "Color Corrector",
+       "Setting Spray & Powder",
+       "Compact Powder",
+       "Loose Powder"
+      ]
+     },
+     {
+      "name": "Eyes",
+      "children": [
+       "Mascara",
+       "Eyebrows",
+       "Eye Liner",
+       "Eye Shadow",
+       "Eye Primer",
+       "Concealer"
+      ]
+     },
+     {
+      "name": "Lips",
+      "children": [
+       "Lipstick",
+       "Liquid Lipstick",
+       "Lip Tint",
+       "Lip Liner",
+       "Lip Gloss",
+       "Lip Plumper"
+      ]
+     },
+     {
+      "name": "Brushes & Accessories",
+      "children": [
+       "Face Brush",
+       "Eye Brush",
+       "Lip Brush",
+       "Sponges & Applicators",
+       "Brush Cleaners",
+       "Brush Sets",
+       "Eyebrow Tools & Sharpeners",
+       "Tools & Accessories",
+       "Empty Palettes"
+      ]
+     },
+     {
+      "name": "Eyelashes",
+      "children": [
+       "Eyelashes",
+       "Eyelash Glue",
+       "Eyelash Curler & Tweezers"
+      ]
+     },
+     {
+      "name": "Nails",
+      "children": [
+       "Nail Polish",
+       "Nail Care",
+       "Manicure & Pedicure",
+       "Nail Polish Removers",
+       "Nail Art"
+      ]
+     },
+     {
+      "name": "Makeup Palettes",
+      "children": [
+       "Face Palettes",
+       "Eye Palettes"
+      ]
+     },
+     "Makeup Value Gift Sets"
+    ]
+   },
+   {
+    "name": "Skin Care",
+    "children": [
+     {
+      "name": "Moisturizers",
+      "children": [
+       "Face Moisturizers",
+       "Day & Night Creams",
+       "Face Oils",
+       "Décolleté & Neck Creams",
+       "Mists & Essences"
+      ]
+     },
+     {
+      "name": "Cleansers",
+      "children": [
+       "Face Wash & Cleansers",
+       "Scrubs & Exfoliators",
+       "Make Up Removers",
+       "Face Wipes",
+       "Toners"
+      ]
+     },
+     {
+      "name": "Treatments & Masks",
+      "children": [
+       "Face Serums & Treatments",
+       "Face Masks",
+       "Sheet Masks",
+       "Blemish & Acne Treatments"
+      ]
+     },
+     {
+      "name": "Eye Care",
+      "children": [
+       "Eye Creams & Treatments",
+       "Lash and Brow Regrowth",
+       "Eye Masks"
+      ]
+     },
+     {
+      "name": "Sun Care & Tan",
+      "children": [
+       "Face Sunscreen",
+       "Body Sunscreen",
+       "After Sun Care",
+       "Tanning Lotions & Bronzers",
+       "Self Tanning"
+      ]
+     },
+     {
+      "name": "Lip Care",
+      "children": [
+       "Lip Balms",
+       "Lip Scrubs & Treatments"
+      ]
+     },
+     "Skin Care Tools",
+     "Skin Care Value Gift Sets"
+    ]
+   },
+   {
+    "name": "Bath & Body",
+    "children": [
+     {
+      "name": "Bath & Shower",
+      "children": [
+       "Body Wash & Shower Gel",
+       "Body Scrubs & Exfoliators",
+       "Bath Bombs & Salts",
+       "Soap",
+       "Shower Accessories"
+      ]
+     },
+     "Body Moisturizers",
+     {
+      "name": "Body Care",
+      "children": [
+       "Body Treatments",
+       "Deodorants",
+       "Dental Care",
+       "Shaving & Hair Removal",
+       "Body Oils",
+       "Intimate Hygiene"
+      ]
+     },
+     {
+      "name": "Hands & Feet",
+      "children": [
+       "Handwash",
+       "Hand Care",
+       "Foot Care"
+      ]
+     },
+     "Mom & Baby",
+     "Bath & Body Value Gift Sets"
+    ]
+   },
+   {
+    "name": "International Fragrances",
+    "children": [
+     "Perfumes",
+     "Hair Mist",
+     "Body Mists",
+     "Candles & Home Scents",
+     "Kid's Fragrances",
+     "Gift Sets",
+     "Refillable Spray"
+    ]
+   },
+   {
+    "name": "Arabic Fragrances",
+    "children": [
+     "Oriental Perfumes",
+     "Celebrity Fragrances",
+     "Dihin Oud",
+     "Bakhour",
+     "Mubkhars",
+     "Oriental Hair Mist",
+     "Home Scents",
+     "Gift Sets",
+     "Oriental Body Mist",
+     "All Over Spray",
+     "Scented Powder"
+    ]
+   },
+   {
+    "name": "Eyewear",
+    "children": [
+     "Sunglasses",
+     "Optical Frames"
+    ]
+   },
+   {
+    "name": "Hair",
+    "children": [
+     {
+      "name": "Hair Care",
+      "children": [
+       "Hair Conditioner",
+       "Hair Shampoo",
+       "Hair Mask",
+       "Hair Serum",
+       "Hair Oil",
+       "Hair Treatment",
+       "Hair & Scalp Scrubs"
+      ]
+     },
+     {
+      "name": "Hair Styling",
+      "children": [
+       "Hair Balms & Creams",
+       "Hair Gel",
+       "Hair Mousse",
+       "Hair Spray"
+      ]
+     },
+     {
+      "name": "Hair Color",
+      "children": [
+       "Temporary Hair Color",
+       "Color Additive & Fillers",
+       "Permanent Hair Color",
+       "Hair Lighteners"
+      ]
+     },
+     {
+      "name": "Hair Tools",
+      "children": [
+       "Hair Dryers",
+       "Curling Irons",
+       "Hair Straighteners & Flat Irons",
+       "Hair Brushes & Tools",
+       "Hair Towels"
+      ]
+     },
+     "Hair Value Gift Sets"
+    ]
+   },
+   {
+    "name": "Footwear",
+    "children": [
+     {
+      "name": "Sneakers",
+      "children": [
+       "High-Top Sneakers",
+       "Low-Top Sneakers"
+      ]
+     },
+     "Slides & Flip-flops",
+     "Sports Shoes",
+     "Sandals",
+     "Loafers & Mocassins",
+     {
+      "name": "Shoe Care & Accessories",
+      "children": [
+       "Shoe Protectors",
+       "Kits",
+       "Fresheners",
+       "Laces",
+       "Cleaners"
+      ]
+     },
+     "Boots",
+     "Pumps",
+     "Stilettos",
+     "Kids Footwear",
+     "Ballerinas"
+    ]
+   },
+   {
+    "name": "Accessories",
+    "children": [
+     {
+      "name": "Bags & Leather Goods",
+      "children": [
+       "Backpacks",
+       "Clutches",
+       "Crossbody Bags",
+       "Duffel Bags",
+       "Bucket Bags & Hobos",
+       "Satchels",
+       "Shopper & Totes",
+       "Waist Bags",
+       "Laptop Bags & Sleeves",
+       "Makeup Bags & Organizers",
+       "Luggage",
+       "Bag Accessories"
+      ]
+     },
+     {
+      "name": "Jewelry",
+      "children": [
+       "Bangles & Cuff",
+       "Bracelets",
+       "Earrings",
+       "Necklaces & Pendants",
+       "Chokers",
+       "Rings",
+       "Anklets",
+       "Brooches",
+       "Charms",
+       "Jewelry Sets",
+       "Jewelry Care & Organizers",
+       "Body Chains"
+      ]
+     },
+     "Watch Accessories",
+     "Scarves & Hijabs",
+     "Caps & Hats",
+     "Hair Accessories",
+     "Sunglasses Accessories",
+     "Fashion Accessories",
+     "Bands & Gloves",
+     "Belts",
+     "Pens"
+    ]
+   },
+   {
+    "name": "Watches",
+    "children": [
+     "Kids Watches",
+     "Smart Watches",
+     "Fine Watches",
+     "Fashion Watches",
+     "Sports Watches",
+     "Gift Sets"
+    ]
+   },
+   {
+    "name": "Apparel",
+    "children": [
+     "T-Shirts & Tank Tops",
+     "Hoodies & Sweatshirts",
+     "Dresses",
+     "Skirts",
+     "Joggers & Sweatpants",
+     "Leggings & Tights",
+     "Sports Bras",
+     "Shorts",
+     "Socks",
+     "Co Ord Sets",
+     "Shirts & Tops",
+     "Tracksuits",
+     "Trackpants",
+     "Pants & Trousers",
+     "Jackets",
+     "Jeans",
+     "Shapewear",
+     "Swimwear",
+     "Kidswear",
+     {
+      "name": "Sleep & Loungewear",
+      "children": [
+       "Robes",
+       "Pyjamas",
+       "Tops"
+      ]
+     },
+     "Fabrics",
+     "Poncho"
+    ]
+   },
+   {
+    "name": "Sports",
+    "children": [
+     {
+      "name": "Apparel",
+      "children": [
+       "Jackets",
+       "T-Shirts & Tank Tops",
+       "Leggings & Tights",
+       "Hoodies & Sweatshirts",
+       "Dresses",
+       "Shorts",
+       "Sports Bras",
+       "Socks",
+       "Tracksuits",
+       "Trackpants",
+       "Swimwear"
+      ]
+     },
+     {
+      "name": "Accessories",
+      "children": [
+       "Caps",
+       "Sports Hijabs",
+       "Bottles & Shakers",
+       "Fitness Gear & Accessories"
+      ]
+     },
+     {
+      "name": "Footwear",
+      "children": [
+       "Sneakers",
+       "Slides & Flip-flops"
+      ]
+     },
+     {
+      "name": "Sports Bags",
+      "children": [
+       "Backpacks",
+       "Duffel Bags",
+       "Waist Bags",
+       "Crossbody Bags",
+       "Shopper & Totes"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Korea Town",
+    "children": [
+     {
+      "name": "Makeup",
+      "children": [
+       "Eye Liner",
+       "Mascara",
+       "Lipstick",
+       "Lip Gloss",
+       "Lip Liner",
+       "Liquid Lipstick",
+       "Lip Tint",
+       "Lip Plumper",
+       "Eyebrows",
+       "Sponges & Applicators",
+       "Face Primer",
+       "BB & CC Cream",
+       "Foundation",
+       "Eye Palettes",
+       "Blush & Tint",
+       "Setting Spray & Powder",
+       "Brush Sets"
+      ]
+     },
+     {
+      "name": "Skin Care",
+      "children": [
+       "Face Masks",
+       "Mists & Essences",
+       "Face Wash & Cleansers",
+       "Sheet Masks",
+       "Eye Masks",
+       "Face Sunscreen",
+       "Face Moisturizers",
+       "Skin Care Value Gift Sets",
+       "Toners",
+       "Face Serums & Treatments",
+       "Eye Creams & Treatments",
+       "Lip Balms",
+       "Face Wipes",
+       "Scrubs & Exfoliators",
+       "Day & Night Creams",
+       "Lip Scrubs & Treatments",
+       "Make Up Removers"
+      ]
+     },
+     {
+      "name": "Bath & Body",
+      "children": [
+       "Hand & Foot Creams",
+       "Body Lotion & Oils",
+       "Body Wash & Shower Gel",
+       "Bath & Body Value Gift Sets",
+       "Body Scrubs & Exfoliators",
+       "Body Treatments"
+      ]
+     },
+     {
+      "name": "Hair Care",
+      "children": [
+       "Hair Treatments",
+       "Shampoo & Conditioner",
+       "Hair Oil",
+       "Hair Serum",
+       "Hair Spray",
+       "Hair Mask",
+       "Hair Balms & Creams"
+      ]
+     },
+     "Sets & Mini Kits"
+    ]
+   },
+   "Contact Lenses",
+   {
+    "name": "Derma Beauty",
+    "children": [
+     {
+      "name": "Skin Care",
+      "children": [
+       "After Sun Care",
+       "Blemish & Acne Treatments",
+       "Body Sunscreen",
+       "Face Moisturizers",
+       "Face Wash & Cleansers",
+       "Day & Night Creams",
+       "Face Serums & Treatments",
+       "Eye Creams & Treatments",
+       "Face Masks",
+       "Scrubs & Exfoliators",
+       "Face Oils",
+       "Face Sunscreen",
+       "Face Wipes",
+       "Lash and Brow Regrowth",
+       "Lip Scrubs & Treatments",
+       "Lip Balms",
+       "Make Up Removers",
+       "Mists & Essences",
+       "Toners",
+       "Sheet Masks",
+       "Skin Care Tools",
+       "Tanning Lotions & Bronzers",
+       "Skin Care Value Gift Sets"
+      ]
+     },
+     {
+      "name": "Bath & Body",
+      "children": [
+       "Body Oils",
+       "Body Scrubs & Exfoliators",
+       "Body Treatments",
+       "Body Wash & Shower Gel",
+       "Dental Care",
+       "Deodorants",
+       "Body Moisturizers",
+       "Hand & Foot Creams",
+       "Intimate Hygiene",
+       "Bath & Body Value Gift Sets",
+       "Handwash & Soap",
+       "Mom & Baby"
+      ]
+     },
+     {
+      "name": "Hair Care",
+      "children": [
+       "Hair Shampoo",
+       "Hair Balms & Creams",
+       "Permanent Hair Color",
+       "Hair Conditioner",
+       "Hair Mask",
+       "Hair Oil",
+       "Hair Serum & Treatments",
+       "Hair Spray & Gel",
+       "Hair Value Gift Sets"
+      ]
+     },
+     {
+      "name": "Makeup",
+      "children": [
+       "BB & CC Creams",
+       "Eye Makeup",
+       "Foundation",
+       "Nail Care",
+       "Nail Polish Removers",
+       "Makeup Value Gift Sets",
+       "Face Brush",
+       "Sponges & Applicators",
+       "Lip Gloss",
+       "Eyelash Curler & Tweezers",
+       "Lipstick",
+       "Face Primer",
+       "Concealer",
+       "Highlighter & Luminizer",
+       "Blush & Tint",
+       "Face Palettes"
+      ]
+     },
+     "International Fragrances"
+    ]
+   },
+   {
+    "name": "Electronics",
+    "children": [
+     {
+      "name": "Audio & Video",
+      "children": [
+       "Accessories",
+       "Earphones",
+       "Headphones",
+       "Microphones",
+       "Speakers",
+       "TV & Projector"
+      ]
+     },
+     {
+      "name": "Car & Bike Kits",
+      "children": [
+       "Bike Accessories",
+       "Car Accessories",
+       "Car Charger",
+       "Car Mount",
+       "Jump Starter"
+      ]
+     },
+     {
+      "name": "Cases & Accessories",
+      "children": [
+       "AirPods & AirTag Case",
+       "Phone Accessories",
+       "Phone Cases",
+       "Screen Protectors",
+       "Tablet Accessories",
+       "Wallet Grips & Stands"
+      ]
+     },
+     {
+      "name": "Charger & Cables",
+      "children": [
+       "Adapters",
+       "Cables",
+       "Chargers",
+       "Power Banks"
+      ]
+     },
+     {
+      "name": "Computers & Gaming",
+      "children": [
+       "Computer Accessories",
+       "Gaming Accessories"
+      ]
+     },
+     {
+      "name": "Health & Fitness Care",
+      "children": [
+       "Fitness Tracker",
+       "Hair & Body Care",
+       "Health & Fitness Care Accessories",
+       "Massage Tools",
+       "Oral Care",
+       "Smart Scale"
+      ]
+     },
+     {
+      "name": "Outdoor & Travel",
+      "children": [
+       "Bags",
+       "GPS Tracker",
+       "Light",
+       "Outdoor Accessories",
+       "Travel Accessories"
+      ]
+     },
+     {
+      "name": "Photography",
+      "children": [
+       "Cameras & Accessories",
+       "Lighting & Studio",
+       "Tripods"
+      ]
+     },
+     {
+      "name": "Home Appliances",
+      "children": [
+       "Air Purifier & Diffuser",
+       "Blenders",
+       "Coffee Makers & Grinders",
+       "Heaters & Fans",
+       "Small Appliances",
+       "Irons & Steamers",
+       "Smart Mirrors",
+       "Vacuums"
+      ]
+     },
+     {
+      "name": "Smart Home & Security",
+      "children": [
+       "Home Security",
+       "Security Cameras",
+       "Smart Accessories",
+       "Smart Lighting",
+       "Smart Plugs & Outlets"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Home & Living",
+    "children": [
+     {
+      "name": "Drinkware",
+      "children": [
+       "Mugs & Cups",
+       "Bottles & Accessories",
+       "Tumblers",
+       "Flasks",
+       "Tea & Coffee Sets",
+       "Drinking Sets",
+       "Tea & Coffee Accessories"
+      ]
+     },
+     {
+      "name": "Kitchen & Dining",
+      "children": [
+       "Cutlery & Utensils",
+       "Dinner Sets",
+       "Serving Plates & Bowls",
+       "Dessert Stands & Trays",
+       "Sweets & Nuts Bowls",
+       "Serving Trays",
+       "Food Warmers",
+       "Food Storage & Containers",
+       "Dinning Table Décor",
+       "Kitchen Accessories",
+       "Spices & Oil Dispensers"
+      ]
+     },
+     {
+      "name": "Décor & Accessories",
+      "children": [
+       "Candles & Accessories",
+       "Vases",
+       "Decorative Accessories",
+       "Lighting",
+       "Tissue Box & Holders",
+       "Throws, Cushions & Cases",
+       "Clocks"
+      ]
+     },
+     {
+      "name": "Travel & Outdoor",
+      "children": [
+       "Lunch Box & Bags",
+       "Coolers",
+       "Beach Essentials",
+       "Blankets",
+       "Games",
+       "Accessories"
+      ]
+     },
+     "Books & Stationary"
+    ]
+   },
+   {
+    "name": "Niche Fragrances",
+    "children": []
+   }
+  ]
+ },
+ "men": {
+  "bar": [
+   "Apparel",
+   "Footwear",
+   "Sports",
+   "Niche Fragrances",
+   "Arabic Fragrances",
+   "International Fragrances",
+   "Eyewear",
+   "Grooming & Personal Care",
+   "Electronics",
+   "Home & Living",
+   "Accessories",
+   "Bags & Small Leather Goods",
+   "Watches"
+  ],
+  "categories": [
+   {
+    "name": "Apparel",
+    "children": [
+     "Polo Shirts",
+     "Shirts",
+     "T-Shirts & Tanks",
+     "Hoodies & Sweatshirts",
+     "Cardigans & Sweaters",
+     "Trackpants",
+     "Joggers & Sweatpants",
+     "Tights",
+     "Jackets",
+     "Shorts",
+     "Tracksuits",
+     {
+      "name": "Sleep & Loungewear",
+      "children": [
+       "Pajama Sets"
+      ]
+     },
+     "Underwear",
+     "Socks",
+     "Pants & Trousers",
+     "Swimwear",
+     "Kidswear",
+     {
+      "name": "Traditional Wear",
+      "children": [
+       "Fabrics",
+       "Dishdasha",
+       "Vest",
+       "Shemagh & Ghutra"
+      ]
+     },
+     "Poncho",
+     "Co Ord Sets"
+    ]
+   },
+   {
+    "name": "Footwear",
+    "children": [
+     {
+      "name": "Sneakers",
+      "children": [
+       "High-Top Sneakers",
+       "Low-Top Sneakers"
+      ]
+     },
+     "Sandals",
+     "Sports Shoes",
+     "Boots",
+     "Slides & Flip-flops",
+     "Kids Footwear",
+     "Loafers & Moccasins",
+     {
+      "name": "Shoe Care & Accessories",
+      "children": [
+       "Kits",
+       "Shoe Protectors",
+       "Fresheners",
+       "Laces",
+       "Cleaners"
+      ]
+     },
+     "Lace-ups"
+    ]
+   },
+   {
+    "name": "Sports",
+    "children": [
+     {
+      "name": "Apparel",
+      "children": [
+       "T-Shirts & Tanks",
+       "Hoodies & Sweatshirts",
+       "Jackets",
+       "Polo Shirts",
+       "Shorts",
+       "Joggers & Sweatpants",
+       "Tights",
+       "Trackpants",
+       "Tracksuits",
+       "Socks",
+       "Cardigans & Sweaters"
+      ]
+     },
+     {
+      "name": "Accessories",
+      "children": [
+       "Shakers & Bottles",
+       "Caps",
+       "Fitness Gear & Accessories"
+      ]
+     },
+     {
+      "name": "Footwear",
+      "children": [
+       "Sneakers",
+       "Sports Shoes",
+       "Slides & Flip-flops"
+      ]
+     },
+     {
+      "name": "Sports Bags",
+      "children": [
+       "Backpacks",
+       "Duffel Bags",
+       "Crossbody Bags",
+       "Waist Bags"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "International Fragrances",
+    "children": [
+     "Perfumes",
+     "Refillable Spray",
+     "Gift Sets",
+     "Hair Mist"
+    ]
+   },
+   {
+    "name": "Arabic Fragrances",
+    "children": [
+     "Oriental Perfumes",
+     "Dihin Oud",
+     "Mubkhars",
+     "Bakhour & Maamoul",
+     "Gift Sets",
+     "Home Scents",
+     "Oriental Hair Mist",
+     "Oriental Body Mist",
+     "Celebrity Fragrances",
+     "All Over Spray",
+     "Scented Powder"
+    ]
+   },
+   {
+    "name": "Eyewear",
+    "children": [
+     "Sunglasses",
+     "Contact Lenses",
+     "Optical Frames"
+    ]
+   },
+   {
+    "name": "Grooming & Personal Care",
+    "children": [
+     {
+      "name": "Skin Care",
+      "children": [
+       "Face Moisturizers",
+       "Day & Night Creams",
+       "Face Serums & Treatments",
+       "Face Oils",
+       "Face Masks",
+       "Sheet Masks",
+       "Face Wash & Cleansers",
+       "Face Scrubs & Exfoliators",
+       "Toners",
+       "Eye Serum & Treatments",
+       "Eye Masks",
+       "Lip Balm & Treatments",
+       "Nail Care",
+       "Skin Care Tools"
+      ]
+     },
+     {
+      "name": "Bath & Body",
+      "children": [
+       "Body Wash & Shower Gel",
+       "Body Scrubs & Exfoliators",
+       "Handwash & Soap",
+       "Shower Accessories",
+       "Body Lotions & Massage Oils",
+       "Hand & Foot Creams",
+       "Body Treatments",
+       "Deodorants",
+       "Body Mist",
+       "Dental Care",
+       "Manicure & Pedicure"
+      ]
+     },
+     {
+      "name": "Hair Care",
+      "children": [
+       "Shampoo",
+       "Conditioner",
+       "Hair Mask",
+       "Hair Oil",
+       "Hair Serum & Treatments",
+       "Hair Styling",
+       "Hair Colors & Fillers",
+       "Hair Tools",
+       "Brushes & Combs",
+       "Hair & Scalp Scrubs"
+      ]
+     },
+     {
+      "name": "Shaving & Trimming",
+      "children": [
+       "Aftershave",
+       "Razors",
+       "Shaving Creams & Brushes",
+       "Trimmers & Clippers"
+      ]
+     },
+     "Beard Care",
+     {
+      "name": "Suncare & Tan",
+      "children": [
+       "Tanning Lotions & Creams",
+       "Self Tanning",
+       "After Sun Care",
+       "Sun Protection"
+      ]
+     },
+     "Grooming Sets"
+    ]
+   },
+   {
+    "name": "Accessories",
+    "children": [
+     "Bands & Gloves",
+     "Caps & Hats",
+     "Scarves & Fabrics",
+     "Watch Accessories",
+     "Pens",
+     "Gift Sets",
+     "Sunglasses Accessories"
+    ]
+   },
+   {
+    "name": "Bags & Small Leather Goods",
+    "children": [
+     "Backpacks",
+     "Duffel Bags",
+     "Laptop Bags & Sleeves",
+     "Crossbody Bags",
+     "Card Holders",
+     "Waist Bags",
+     "Passport Holders",
+     "Luggage",
+     "Wash Bags",
+     "Wallets"
+    ]
+   },
+   {
+    "name": "Watches",
+    "children": [
+     "Kids Watches",
+     "Smart Watches",
+     "Fine Watches",
+     "Fashion Watches",
+     "Sports Watches",
+     "Gift Sets"
+    ]
+   },
+   {
+    "name": "Electronics",
+    "children": [
+     {
+      "name": "Audio & Video",
+      "children": [
+       "Accessories",
+       "Earphones",
+       "Headphones",
+       "Microphones",
+       "Speakers",
+       "TV & Projector"
+      ]
+     },
+     {
+      "name": "Car & Bike Kits",
+      "children": [
+       "Bike Accessories",
+       "Car Accessories",
+       "Car Charger",
+       "Car Mount",
+       "Jump Starter"
+      ]
+     },
+     {
+      "name": "Cases & Accessories",
+      "children": [
+       "AirPods & AirTag Case",
+       "Phone Accessories",
+       "Phone Cases",
+       "Screen Protectors",
+       "Tablet Accessories",
+       "Wallet Grips & Stands"
+      ]
+     },
+     {
+      "name": "Charger & Cables",
+      "children": [
+       "Adapters",
+       "Cables",
+       "Chargers",
+       "Power Banks"
+      ]
+     },
+     {
+      "name": "Computers & Gaming",
+      "children": [
+       "Computer Accessories",
+       "Gaming Accessories"
+      ]
+     },
+     {
+      "name": "Health & Fitness Care",
+      "children": [
+       "Fitness Tracker",
+       "Hair & Body Care",
+       "Health & Fitness Care Accessories",
+       "Massage Tools",
+       "Oral Care",
+       "Smart Scale"
+      ]
+     },
+     {
+      "name": "Photography",
+      "children": [
+       "Cameras & Accessories",
+       "Lighting & Studio",
+       "Tripods"
+      ]
+     },
+     {
+      "name": "Home Appliances",
+      "children": [
+       "Air Purifier & Diffuser",
+       "Blenders",
+       "Coffee Makers & Grinders",
+       "Heaters & Fans",
+       "Small Appliances",
+       "Irons & Steamers",
+       "Vacuums"
+      ]
+     },
+     {
+      "name": "Smart Home & Security",
+      "children": [
+       "Home Security",
+       "Security Cameras",
+       "Smart Accessories",
+       "Smart Lighting",
+       "Smart Plugs & Outlets"
+      ]
+     }
+    ]
+   },
+   "Home & Living",
+   {
+    "name": "Niche Fragrances",
+    "children": []
+   }
+  ]
+ }
+}

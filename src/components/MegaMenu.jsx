@@ -4,8 +4,8 @@ import { categoryUrl } from '../data/catalog'
 import { PRODUCTS } from '../data/products'
 import ProductImage from './ProductImage'
 
-const representativeOf = (categorySlug, subSlug, leafSlug) =>
-  PRODUCTS.find(product => product.categorySlug === categorySlug
+const representativeOf = (gender, categorySlug, subSlug, leafSlug) =>
+  PRODUCTS.find(product => product.genders.includes(gender) && product.categorySlug === categorySlug
     && (!subSlug || product.subSlug === subSlug) && (!leafSlug || product.leafSlug === leafSlug))
 
 const CircleTile = ({ to, label, product, onNavigate }) => (
@@ -17,6 +17,7 @@ const CircleTile = ({ to, label, product, onNavigate }) => (
 
 export default function MegaMenu({ category, gender, onNavigate }) {
   const hasTabs = category.children.some(sub => sub.children.length)
+  if (!category.children.length) return null
   const [activeSlug, setActiveSlug] = useState(category.children[0]?.slug)
   const activeSub = category.children.find(sub => sub.slug === activeSlug) ?? category.children[0]
 
@@ -26,7 +27,7 @@ export default function MegaMenu({ category, gender, onNavigate }) {
         <div className="mega-tiles">
           {category.children.map(sub => (
             <CircleTile key={sub.slug} to={categoryUrl(gender, category.slug, sub.slug)} label={sub.name}
-              product={representativeOf(category.slug, sub.slug)} onNavigate={onNavigate} />
+              product={representativeOf(gender, category.slug, sub.slug)} onNavigate={onNavigate} />
           ))}
         </div>
       </div>
@@ -50,7 +51,7 @@ export default function MegaMenu({ category, gender, onNavigate }) {
           const leafSlug = leaf === activeSub ? null : leaf.slug
           return (
             <CircleTile key={leaf.slug} to={categoryUrl(gender, category.slug, activeSub.slug, leafSlug)} label={leaf.name}
-              product={representativeOf(category.slug, activeSub.slug, leafSlug)} onNavigate={onNavigate} />
+              product={representativeOf(gender, category.slug, activeSub.slug, leafSlug)} onNavigate={onNavigate} />
           )
         })}
       </div>

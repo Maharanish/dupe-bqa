@@ -48,7 +48,7 @@ export default function ProductPage() {
   if (!product) return <NotFound />
 
   const brand = getBrand(product.brandSlug)
-  const { category, sub, leaf } = findCategoryPath(product.categorySlug, product.subSlug, product.leafSlug)
+  const { category, sub, leaf } = findCategoryPath(product.genders[0], product.categorySlug, product.subSlug, product.leafSlug)
   const trail = [category, sub, leaf].filter(Boolean)
   const crumbs = [{ label: 'Home', to: `/${gender}` }, { label: gender === 'men' ? 'Men' : 'Women', to: `/${gender}` },
     ...trail.map((node, depth) => ({ label: node.name, to: categoryUrl(gender, ...trail.slice(0, depth + 1).map(item => item.slug)) }))]

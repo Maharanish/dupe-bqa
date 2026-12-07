@@ -28,7 +28,7 @@ export default function ProductCard({ product, compact = false }) {
       </div>
       <div className="product-card-meta">
         {product.exclusive ? <span className="chip-exclusive"><span className="chip-mark">V</span> Exclusive</span> : <span />}
-        {!compact && <span className="product-code">{product.code}</span>}
+        {!compact && product.adNumber && <span className="product-code">{product.adNumber}</span>}
       </div>
       <Link to={productUrl} className="product-card-text">
         <div className="product-brand">{brand?.name}</div>

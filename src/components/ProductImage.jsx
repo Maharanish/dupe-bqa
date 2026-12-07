@@ -54,6 +54,15 @@ const SHAPES = {
     <rect x="30" y="156" width="140" height="10" rx="4" fill={accent} /></>),
   apparel: ({ color }) => (<>
     <path d="M70 40l-36 26 16 22 14-10v94h72V78l14 10 16-22-36-26c-4 12-16 18-30 18S74 52 70 40Z" fill={color} /></>),
+  watch: ({ color }) => (<>
+    <rect x="86" y="30" width="28" height="140" rx="8" fill="#2a2a2a" /><circle cx="100" cy="100" r="34" fill="#c9a85a" />
+    <circle cx="100" cy="100" r="27" fill={color} /><path d="M100 82v18l12 8" stroke="#fff" strokeWidth="4" fill="none" /></>),
+  bag: ({ color, accent }) => (<>
+    <path d="M78 76a22 22 0 0 1 44 0" stroke="#2a2a2a" strokeWidth="6" fill="none" />
+    <path d="M52 76h96l-8 92H60Z" fill={color} /><rect x="92" y="100" width="16" height="10" rx="2" fill={accent} /></>),
+  jewelry: ({ color }) => (<>
+    <path d="M60 60q40 70 80 0" stroke="#c9a85a" strokeWidth="5" fill="none" />
+    <path d="M100 98l14 18-14 22-14-22Z" fill={color} stroke="#c9a85a" strokeWidth="3" /></>),
   giftcard: () => (<>
     <rect x="30" y="60" width="140" height="86" rx="10" fill="#111" /><text x="100" y="108" fill="#fff" fontFamily="Playfair Display, serif" fontSize="18" textAnchor="middle">Velvetique</text>
     <text x="100" y="128" fill="#b19a45" fontSize="10" textAnchor="middle" letterSpacing="2">E-GIFT CARD</text></>),

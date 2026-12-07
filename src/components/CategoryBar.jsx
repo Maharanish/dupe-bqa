@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { barCategoriesFor, categoriesFor, categoryUrl } from '../data/catalog'
+import { allCategoryMenuFor, barCategoriesFor, categoryUrl } from '../data/catalog'
 import { useGender } from './Bits'
 import { ChevronDown } from './Icons'
 import MegaMenu from './MegaMenu'
@@ -31,7 +31,7 @@ export default function CategoryBar() {
             </button>
             {openSlug === '__all' && (
               <ul className="all-category-list">
-                {categoriesFor(gender).map(category => (
+                {allCategoryMenuFor(gender).map(category => (
                   <li key={category.slug}>
                     <Link to={categoryUrl(gender, category.slug)} onClick={closeMenus}>{category.name}</Link>
                   </li>

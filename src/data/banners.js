@@ -7,7 +7,7 @@ export const HERO_SLIDES = {
   ],
   men: [
     { eyebrow: 'DAR AL OUD', title: 'THE OUD EDIT', subtitle: 'Rich, smoky signatures for him', to: 'c/arabic-fragrances', theme: 'oud' },
-    { eyebrow: 'GROOMING', title: 'SHARP DAILY', subtitle: 'Beard, shave and skin essentials', to: 'c/grooming', theme: 'slate' },
+    { eyebrow: 'GROOMING', title: 'SHARP DAILY', subtitle: 'Beard, shave and skin essentials', to: 'c/grooming-and-personal-care', theme: 'slate' },
   ],
 }
 

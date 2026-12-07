@@ -16,7 +16,7 @@ export function searchProducts(products, query) {
 }
 
 function categoryScope(gender, params, products) {
-  const { category, sub, leaf } = findCategoryPath(params.cat, params.sub, params.leaf)
+  const { category, sub, leaf } = findCategoryPath(gender, params.cat, params.sub, params.leaf)
   if (!category) return null
   const trail = [category, sub, leaf].filter(Boolean)
   const crumbs = trail.map((node, depth) => ({

@@ -1,4 +1,4 @@
-import { CATEGORIES } from './catalog'
+import { GENDERS, categoriesFor } from './catalog'
 import { BRANDS, brandsInGroup } from './brands'
 import { CELEBRITIES } from './people'
 import { between, pick, seededRandom, slugify } from '../lib/util'
@@ -20,7 +20,12 @@ const KIND_RULES = [
   [/bakhoor|incense|candle|diffuser/i, 'jar'], [/serum|oil|primer|foundation|concealer|toner|lash glue/i, 'dropper'],
   [/shampoo|conditioner|wash|cleanser|micellar|deodorant|spray/i, 'pump'], [/cream|mask|balm|butter|scrub|lotion|care/i, 'jar'],
   [/glasses|lenses/i, 'glasses'], [/soap|bomb|salt/i, 'bar'], [/dryer|straightener|device|headphone/i, 'device'],
-  [/sneaker|sandal|heel/i, 'shoe'], [/dress|abaya|top|shirt|activewear/i, 'apparel'],
+  [/sneaker|sandal|heel|shoe|boot|loafer|slide|pump|stiletto|ballerina|footwear/i, 'shoe'],
+  [/dress|abaya|kaftan|top|shirt|hoodie|jogger|legging|bra|short|sock|pant|jacket|jean|wear|robe|pyjama|tracksuit|apparel|poncho|fabric|skirt/i, 'apparel'],
+  [/watch/i, 'watch'], [/bag|wallet|holder|clutch|tote|backpack|satchel|luggage|hobo/i, 'bag'],
+  [/jewel|earring|necklace|bracelet|bangle|ring|anklet|brooch|charm|choker|chain/i, 'jewelry'],
+  [/phone|cable|charger|power|speaker|earphone|headphone|audio|camera|smart|gaming|computer|car |bike|appliance|blender|coffee|vacuum|iron|light|tripod|gps|purifier|fan/i, 'device'],
+  [/mug|cup|bottle|tumbler|flask|drink|tea|kitchen|dinner|plate|bowl|tray|cutlery|vase|clock|cushion|throw|tissue|book|game|cooler|lunch|blanket/i, 'jar'],
 ]
 const kindFor = name => KIND_RULES.find(([pattern]) => pattern.test(name))?.[1] ?? 'tube'
 const SHADED_KINDS = new Set(['lipstick', 'pencil', 'tube', 'nail', 'dropper', 'palette'])
@@ -35,21 +40,14 @@ function brandPoolFor(category) {
   return BRANDS.filter(brand => brand.group !== 'korea')
 }
 
-function gendersFor(category, nodeName, random) {
-  if (category.genders.length === 1) return category.genders
-  if (/\bmen\b/i.test(nodeName)) return ['men']
-  if (/women|mom|dress|abaya|heel/i.test(nodeName)) return ['women']
-  return random() < 0.55 ? ['women', 'men'] : ['women']
-}
-
-function buildProduct({ random, category, sub, leaf, index }) {
-  const groupNode = leaf ?? sub
+function buildProduct({ random, gender, category, sub, leaf, index }) {
+  const groupNode = leaf ?? sub ?? category
   const brand = pick(random, brandPoolFor(category))
   const kind = kindFor(groupNode.name)
-  const isSet = Boolean(sub.isSet || random() < 0.12)
+  const isSet = Boolean(groupNode.isSet || random() < 0.12)
   const pieces = isSet ? between(random, 2, 14) : 0
   const adjective = pick(random, ADJECTIVES)
-  const baseName = groupNode.isSet ? `${category.name.split(' ')[0]} Essentials` : groupNode.name
+  const baseName = groupNode.isSet ? `${category.name.split(' ')[0]} Essentials` : groupNode.name.replace(/s$/, '')
   const shade = SHADED_KINDS.has(kind) && category.slug === 'makeup' && !isSet ? pick(random, SHADES) : null
   const name = isSet
     ? `${adjective} ${baseName} Set - ${pieces} pcs`
@@ -58,6 +56,7 @@ function buildProduct({ random, category, sub, leaf, index }) {
   const price = roundToQuarter(minPrice + random() * (maxPrice - minPrice))
   const discount = random() < 0.35 ? pick(random, [10, 15, 20, 25, 30, 40, 50]) : 0
   const code = 1000 + index * 37 + between(random, 0, 30)
+  const celebritySlugs = random() < 0.3 ? [pick(random, CELEBRITIES).slug] : []
   const includes = isSet
     ? Array.from({ length: Math.min(pieces, 4) }, () => `${brand.name} - ${pick(random, ADJECTIVES)} ${groupNode.isSet ? pick(random, ['Mini Cream', 'Serum', 'Balm', 'Mist', 'Lip Tint']) : groupNode.name} - ${pick(random, SHADES).name}`)
     : []
@@ -65,11 +64,13 @@ function buildProduct({ random, category, sub, leaf, index }) {
     id: code,
     code,
     slug: slugify(`${brand.name} ${name} ${code}`),
+    // Reference site shows a creator's ad number on products a creator has promoted.
+    adNumber: celebritySlugs.length ? between(random, 600, 19800) : null,
     sku: `${category.slug.slice(0, 2).toUpperCase()}-${String(code).padStart(8, '0')}`,
     name,
     brandSlug: brand.slug,
     categorySlug: category.slug,
-    subSlug: sub.slug,
+    subSlug: sub?.slug ?? null,
     leafSlug: leaf?.slug ?? null,
     kind: isSet ? 'set' : kind,
     baseKind: kind,
@@ -78,31 +79,32 @@ function buildProduct({ random, category, sub, leaf, index }) {
     price,
     oldPrice: discount ? roundToQuarter(price / (1 - discount / 100)) : null,
     discount,
-    exclusive: random() < (brand.group === 'kse' ? 0.55 : 0.15),
+    exclusive: random() < (celebritySlugs.length ? 0.85 : brand.group === 'kse' ? 0.3 : 0.1),
     isSet,
     pieces,
     includes,
     shades: shade ? [shade, ...SHADES.filter(other => other !== shade).slice(0, between(random, 2, 11))] : null,
     rating: 4 + Math.round(random() * 10) / 10,
     reviewCount: between(random, 0, 320),
-    genders: gendersFor(category, groupNode.name, random),
-    celebritySlugs: random() < 0.3 ? [pick(random, CELEBRITIES).slug] : [],
+    genders: [gender],
+    celebritySlugs,
     popularity: random(),
     newness: index,
   }
 }
 
 function generateCatalog() {
-  const random = seededRandom('velvetique-catalog-v1')
+  const random = seededRandom('velvetique-catalog-v2')
   const products = []
-  for (const category of CATEGORIES) {
-    for (const sub of category.children) {
-      const groups = sub.children.length ? sub.children : [null]
-      for (const leaf of groups) {
-        const count = leaf ? between(random, 4, 7) : between(random, 12, 18)
-        for (let item = 0; item < count; item += 1) {
-          products.push(buildProduct({ random, category, sub, leaf, index: products.length }))
-        }
+  const addProducts = (context, count) => {
+    for (let item = 0; item < count; item += 1) products.push(buildProduct({ random, ...context, index: products.length }))
+  }
+  for (const gender of GENDERS) {
+    for (const category of categoriesFor(gender)) {
+      if (!category.children.length) addProducts({ gender, category, sub: null, leaf: null }, between(random, 10, 16))
+      for (const sub of category.children) {
+        if (!sub.children.length) addProducts({ gender, category, sub, leaf: null }, between(random, 6, 10))
+        for (const leaf of sub.children) addProducts({ gender, category, sub, leaf }, between(random, 2, 4))
       }
     }
   }
@@ -110,7 +112,7 @@ function generateCatalog() {
 }
 
 const GIFT_CARDS = [10, 25, 50, 100].map(amount => ({
-  id: 90000 + amount, code: 90000 + amount, slug: `egift-card-${amount}-kwd`, sku: `GC-${amount}`,
+  id: 90000 + amount, code: 90000 + amount, adNumber: null, slug: `egift-card-${amount}-kwd`, sku: `GC-${amount}`,
   name: `eGift Card - ${amount} KWD`, brandSlug: null, categorySlug: 'gift-card', subSlug: 'egift-cards', leafSlug: null,
   kind: 'giftcard', baseKind: 'giftcard', color: '#111', accent: '#b19a45', price: amount, oldPrice: null, discount: 0,
   exclusive: false, isSet: false, pieces: 0, includes: [], shades: null, rating: 5, reviewCount: 0,

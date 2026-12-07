@@ -44,7 +44,7 @@ const PromoBanner = ({ banner, gender }) => (
   </Link>
 )
 
-const ProductRow = ({ title, to, products }) => (
+const ProductRow = ({ title, to, products }) => products.length > 0 && (
   <section className="home-section container">
     <SectionHeader title={title} to={to} />
     <Carousel perView={5}>{products.map(product => <ProductCard key={product.id} product={product} compact />)}</Carousel>

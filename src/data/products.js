@@ -20,10 +20,10 @@ const KIND_RULES = [
   [/bakhoor|incense|candle|diffuser/i, 'jar'], [/serum|oil|primer|foundation|concealer|toner|lash glue/i, 'dropper'],
   [/shampoo|conditioner|wash|cleanser|micellar|deodorant|spray/i, 'pump'], [/cream|mask|balm|butter|scrub|lotion|care/i, 'jar'],
   [/glasses|lenses/i, 'glasses'], [/soap|bomb|salt/i, 'bar'], [/dryer|straightener|device|headphone/i, 'device'],
-  [/sneaker|sandal|heel|shoe|boot|loafer|slide|pump|stiletto|ballerina|footwear/i, 'shoe'],
-  [/dress|abaya|kaftan|top|shirt|hoodie|jogger|legging|bra|short|sock|pant|jacket|jean|wear|robe|pyjama|tracksuit|apparel|poncho|fabric|skirt/i, 'apparel'],
   [/watch/i, 'watch'], [/bag|wallet|holder|clutch|tote|backpack|satchel|luggage|hobo/i, 'bag'],
   [/jewel|earring|necklace|bracelet|bangle|ring|anklet|brooch|charm|choker|chain/i, 'jewelry'],
+  [/sneaker|sandal|heel|shoe|boot|loafer|slide|pump|stiletto|ballerina|footwear/i, 'shoe'],
+  [/dress|abaya|kaftan|top|shirt|hoodie|jogger|legging|\bbras?\b|short|sock|pant|jacket|jean|wear|robe|pyjama|tracksuit|apparel|poncho|fabric|skirt/i, 'apparel'],
   [/phone|cable|charger|power|speaker|earphone|headphone|audio|camera|smart|gaming|computer|car |bike|appliance|blender|coffee|vacuum|iron|light|tripod|gps|purifier|fan/i, 'device'],
   [/mug|cup|bottle|tumbler|flask|drink|tea|kitchen|dinner|plate|bowl|tray|cutlery|vase|clock|cushion|throw|tissue|book|game|cooler|lunch|blanket/i, 'jar'],
 ]
@@ -94,7 +94,7 @@ function buildProduct({ random, gender, category, sub, leaf, index }) {
 }
 
 function generateCatalog() {
-  const random = seededRandom('velvetique-catalog-v2')
+  const random = seededRandom('store-catalog-v2')
   const products = []
   const addProducts = (context, count) => {
     for (let item = 0; item < count; item += 1) products.push(buildProduct({ random, ...context, index: products.length }))

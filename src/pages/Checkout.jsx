@@ -7,6 +7,7 @@ import { BackToTop, PageLoader } from '../components/Overlays'
 import ProductImage from '../components/ProductImage'
 import { useStore } from '../lib/store'
 import { formatKwd, formatShortKwd } from '../lib/util'
+import { STORE_NAME } from '../data/brand'
 
 const COUPONS = { DEMO10: 0.1 }
 
@@ -15,7 +16,7 @@ export function CheckoutLayout() {
     <div className="checkout-shell">
       <header className="checkout-header"><Logo /></header>
       <main className="checkout-main"><Outlet /></main>
-      <footer className="checkout-footer">Copyright © 2026 Velvetique · Demo project</footer>
+      <footer className="checkout-footer">Copyright © 2026 {STORE_NAME} · Demo project</footer>
       <BackToTop />
       <PageLoader />
     </div>
@@ -58,7 +59,7 @@ export function CartPage() {
           <div key={line.key} className="cart-line">
             <ProductImage product={line.product} shadeHex={line.product.shades?.find(shade => shade.name === line.shadeName)?.hex} />
             <div className="cart-line-info">
-              <div className="cart-line-brand">{getBrand(line.product.brandSlug)?.name ?? 'Velvetique'}</div>
+              <div className="cart-line-brand">{getBrand(line.product.brandSlug)?.name ?? STORE_NAME}</div>
               <div className="cart-line-name">{line.product.name}{line.shadeName && !line.product.name.includes(line.shadeName) ? ` - ${line.shadeName}` : ''}</div>
               <QuantityStepper value={line.quantity} onChange={quantity => setQuantity(line.key, quantity)} />
               <div className="cart-line-price">{formatKwd(line.product.price * line.quantity)}</div>

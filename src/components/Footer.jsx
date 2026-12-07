@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { useGender } from './Bits'
+import { STORE_NAME, STORE_NAME_UPPER } from '../data/brand'
 
 export default function Footer() {
   const gender = useGender()
@@ -22,12 +23,12 @@ export default function Footer() {
           </div>
         ))}
         <div>
-          <h4>EXPERIENCE VELVETIQUE APP ON MOBILE</h4>
+          <h4>EXPERIENCE {STORE_NAME_UPPER} APP ON MOBILE</h4>
           <div className="store-badges"><span>App Store</span><span>Google Play</span></div>
         </div>
       </div>
       <div className="footer-bottom">
-        Copyright © 2026 Velvetique · Demo project, not affiliated with any retailer
+        Copyright © 2026 {STORE_NAME} · Demo project, not affiliated with any retailer
       </div>
     </footer>
   )

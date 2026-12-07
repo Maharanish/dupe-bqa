@@ -1,3 +1,5 @@
+import { STORE_NAME } from '../data/brand'
+
 // Draws a stylised product illustration so the demo needs no copyrighted photography.
 const glass = 'rgba(255,255,255,.55)'
 
@@ -64,7 +66,7 @@ const SHAPES = {
     <path d="M60 60q40 70 80 0" stroke="#c9a85a" strokeWidth="5" fill="none" />
     <path d="M100 98l14 18-14 22-14-22Z" fill={color} stroke="#c9a85a" strokeWidth="3" /></>),
   giftcard: () => (<>
-    <rect x="30" y="60" width="140" height="86" rx="10" fill="#111" /><text x="100" y="108" fill="#fff" fontFamily="Playfair Display, serif" fontSize="18" textAnchor="middle">Velvetique</text>
+    <rect x="30" y="60" width="140" height="86" rx="10" fill="#111" /><text x="100" y="108" fill="#fff" fontFamily="Playfair Display, serif" fontSize="18" textAnchor="middle">{STORE_NAME}</text>
     <text x="100" y="128" fill="#b19a45" fontSize="10" textAnchor="middle" letterSpacing="2">E-GIFT CARD</text></>),
 }
 

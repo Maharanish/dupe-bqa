@@ -10,6 +10,7 @@ import Carousel from '../components/Carousel'
 import CelebrityTile from '../components/CelebrityTile'
 import ProductCard from '../components/ProductCard'
 import VideoTile from '../components/VideoTile'
+import { STORE_NAME_UPPER } from '../data/brand'
 
 function HeroSlider({ gender }) {
   const slides = HERO_SLIDES[gender]
@@ -64,7 +65,7 @@ export default function Home() {
         <SectionHeader title="CELEBRITIES" to={`/${gender}/celebrities`} />
         <Carousel perView={4}>{CELEBRITIES.map(celebrity => <CelebrityTile key={celebrity.slug} celebrity={celebrity} />)}</Carousel>
       </section>
-      <ProductRow title="VELVETIQUE EXCLUSIVE" to={`/${gender}/exclusive`} products={byPopularity.filter(product => product.exclusive).slice(0, 15)} />
+      <ProductRow title={`${STORE_NAME_UPPER} EXCLUSIVE`} to={`/${gender}/exclusive`} products={byPopularity.filter(product => product.exclusive).slice(0, 15)} />
       <div className="container promo-stack">
         <PromoBanner banner={firstPromo} gender={gender} />
         <PromoBanner banner={secondPromo} gender={gender} />
@@ -82,7 +83,7 @@ export default function Home() {
       <div className="container promo-stack"><PromoBanner banner={fourthPromo} gender={gender} /></div>
       <ProductRow title="KOREA TOWN" to={`/${gender}/c/korea-town`} products={byPopularity.filter(product => product.categorySlug === 'korea-town').slice(0, 15)} />
       <section className="home-section container">
-        <SectionHeader title="VELVETIQUE TV" to={`/${gender}/tv`} />
+        <SectionHeader title={`${STORE_NAME_UPPER} TV`} to={`/${gender}/tv`} />
         <Carousel perView={4}>{VIDEOS.map(video => <VideoTile key={video.slug} video={video} />)}</Carousel>
       </section>
       <ProductRow title="NEW ARRIVALS" products={[...products].reverse().slice(0, 15)} />

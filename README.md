@@ -1,5 +1,7 @@
 # Velvetique — demo beauty store
 
+Nama toko diatur di satu tempat: `src/data/brand.js` (`STORE_NAME`).
+
 Replika tata letak dan alur belanja dari rekaman layar referensi, dengan merek fiktif.
 Semua nama brand, selebriti, produk dan harga adalah data contoh.
 
@@ -16,7 +18,7 @@ npm run build    # hasil build ke folder dist/
 1. Push folder ini ke GitHub (repo `dupe-bqa`):
    ```bash
    git add .
-   git commit -m "Velvetique demo store"
+   git commit -m "Demo store"
    git push -u origin main
    ```
 2. Buka https://vercel.com/new, pilih repo `dupe-bqa`, klik **Deploy**.

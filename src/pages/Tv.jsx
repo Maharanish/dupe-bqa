@@ -8,6 +8,7 @@ import { PauseIcon, PlayIcon, VolumeIcon } from '../components/Icons'
 import ProductCard from '../components/ProductCard'
 import VideoTile from '../components/VideoTile'
 import NotFound from './NotFound'
+import { STORE_NAME_UPPER } from '../data/brand'
 
 const crumbsFor = (gender, ...extra) => [{ label: 'Home', to: `/${gender}` }, { label: gender === 'men' ? 'Men' : 'Women', to: `/${gender}` }, { label: 'TV', to: `/${gender}/tv` }, ...extra]
 
@@ -58,7 +59,7 @@ function MockPlayer({ video, celebrityName }) {
   }
   return (
     <div className="mock-player" style={{ background: video.color }}>
-      <div className="player-title">{video.title} | VELVETIQUE X {celebrityName}</div>
+      <div className="player-title">{video.title} | {STORE_NAME_UPPER} X {celebrityName}</div>
       <button type="button" className="player-toggle" onClick={() => setPlaying(!isPlaying)} aria-label={isPlaying ? 'Pause' : 'Play'}>
         {isPlaying ? <PauseIcon size={34} /> : <PlayIcon size={34} />}
       </button>

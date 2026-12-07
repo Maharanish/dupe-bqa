@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { STORE_NAME } from '../data/brand'
 import { getBrand } from '../data/brands'
 import { useStore } from '../lib/store'
 import { PriceBlock, useGender } from './Bits'
@@ -27,8 +28,8 @@ export default function ProductCard({ product, compact = false }) {
         </div>
       </div>
       <div className="product-card-meta">
-        {product.exclusive ? <span className="chip-exclusive"><span className="chip-mark">V</span> Exclusive</span> : <span />}
-        {!compact && product.adNumber && <span className="product-code">{product.adNumber}</span>}
+        {product.exclusive ? <span className="chip-exclusive"><span className="chip-mark">{STORE_NAME[0]}</span> Exclusive</span> : <span />}
+        {product.adNumber && <span className="product-code">{product.adNumber}</span>}
       </div>
       <Link to={productUrl} className="product-card-text">
         <div className="product-brand">{brand?.name}</div>

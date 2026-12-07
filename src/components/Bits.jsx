@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router-dom'
 import { formatKwd } from '../lib/util'
 import { StarIcon } from './Icons'
+import { STORE_NAME } from '../data/brand'
 
 export const useGender = () => {
   const { gender } = useParams()
@@ -8,8 +9,9 @@ export const useGender = () => {
 }
 
 export const Logo = ({ to = '/women' }) => (
-  <Link to={to} className="logo" aria-label="Velvetique home">
-    <span className="logo-v">V</span>elvet<span className="logo-i">i<span className="logo-star">✱</span></span>que
+  <Link to={to} className="logo" aria-label={`${STORE_NAME} home`}>
+    <span className="logo-v">{STORE_NAME[0]}</span>
+    <span className="logo-i">{STORE_NAME[1]}<span className="logo-star">✱</span></span>{STORE_NAME.slice(2)}
   </Link>
 )
 

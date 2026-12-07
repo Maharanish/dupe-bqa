@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { getCelebrity } from '../data/people'
 import { useGender } from './Bits'
 import { PlayIcon } from './Icons'
+import { STORE_NAME } from '../data/brand'
 
 export default function VideoTile({ video }) {
   const gender = useGender()
@@ -12,7 +13,7 @@ export default function VideoTile({ video }) {
         <span className="video-play"><PlayIcon size={22} /></span>
         <span className="video-duration">{video.duration}</span>
       </span>
-      <span className="video-title"><PlayIcon size={12} /> {video.title} | Velvetique X {celebrity?.name}</span>
+      <span className="video-title"><PlayIcon size={12} /> {video.title} | {STORE_NAME} X {celebrity?.name}</span>
     </Link>
   )
 }

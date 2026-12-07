@@ -1,36 +1,37 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { BRANDS, BRAND_GROUPS, brandInitial } from '../data/brands'
+import { BRANDS, brandInitial } from '../data/brands'
 import { Breadcrumbs, useGender } from '../components/Bits'
 import BrandLogo from '../components/BrandLogo'
 import { SearchIcon } from '../components/Icons'
 
-const LETTERS = ['#', ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ']
+// Same order as the reference: A–Z first, '#' (digits/symbols) last.
+const LETTERS = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ', '#']
 
 export default function Brands() {
   const gender = useGender()
-  const [group, setGroup] = useState('all')
   const [letter, setLetter] = useState(null)
   const [term, setTerm] = useState('')
 
-  const inGroup = BRANDS.filter(brand => group === 'all' || brand.group === group)
-  const lettersWithBrands = new Set(inGroup.map(brandInitial))
-  const visibleBrands = inGroup.filter(brand =>
+  const lettersWithBrands = new Set(BRANDS.map(brandInitial))
+  const visibleBrands = BRANDS.filter(brand =>
     (!letter || brandInitial(brand) === letter) && brand.name.toLowerCase().includes(term.toLowerCase()))
 
   return (
     <div className="brands-page">
-      <Breadcrumbs crumbs={[{ label: 'Home', to: `/${gender}` }, { label: gender === 'men' ? 'Men' : 'Women', to: `/${gender}` }, { label: 'Brands' }]} />
+      <Breadcrumbs crumbs={[{ label: 'Home', to: `/${gender}` }, { label: gender === 'men' ? 'Men' : 'Women' }]} />
       <div className="container">
-        <div className="brand-groups" role="tablist">
-          {[{ key: 'all', label: 'All' }, ...BRAND_GROUPS].map(item => (
-            <button key={item.key} type="button" role="tab" aria-selected={group === item.key}
-              className={group === item.key ? 'is-active' : undefined} onClick={() => { setGroup(item.key); setLetter(null) }}>
-              {item.label}
-            </button>
-          ))}
+        <div className="brand-gender-tabs">
+          <Link to="/women/brands" className={gender === 'women' ? 'is-active' : undefined}>Women</Link>
+          <Link to="/men/brands" className={gender === 'men' ? 'is-active' : undefined}>Men</Link>
+        </div>
+        <div className="page-head brand-head">
+          <div>
+            <h1 className="listing-title">Brands</h1>
+            <p className="result-note">( Showing {visibleBrands.length} results )</p>
+          </div>
           <label className="brand-search">
-            <input value={term} onChange={event => setTerm(event.target.value)} placeholder="Search brand" />
+            <input value={term} onChange={event => setTerm(event.target.value)} placeholder="Search by Brand" />
             <SearchIcon size={18} />
           </label>
         </div>

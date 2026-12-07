@@ -1,6 +1,6 @@
 import { hashString, slugify, sortAlphabetically } from '../lib/util'
 
-// Fictional brand names. Group decides where a brand appears: Global, KSE (local Kuwaiti) or Korea.
+// Fictional brand names. Group only steers which categories a brand's products land in.
 const BRAND_ROWS = {
   global: [
     '9th Avenue Lab', 'Aurelle', 'Belmora', 'Cendre Paris', 'Dovetail Beauty', 'Elarine', 'Fiora Milano',
@@ -18,12 +18,6 @@ const BRAND_ROWS = {
     'Jeju Mist Lab', 'Kkot Garden', 'Mul Glow', 'Namu Pure', 'Sora Seoul', 'Yeoreum',
   ],
 }
-
-export const BRAND_GROUPS = [
-  { key: 'global', label: 'Global' },
-  { key: 'kse', label: 'KSE' },
-  { key: 'korea', label: 'Korea' },
-]
 
 const LOGO_STYLES = ['serif', 'script', 'bold', 'spaced', 'boxed', 'light']
 

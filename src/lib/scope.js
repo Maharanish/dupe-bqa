@@ -2,6 +2,7 @@ import { BRANDS, getBrand } from '../data/brands'
 import { categoryUrl, findCategoryPath } from '../data/catalog'
 import { getCelebrity } from '../data/people'
 import { productsFor } from '../data/products'
+import { facetsExcept } from './listing'
 
 const genderLabel = gender => (gender === 'men' ? 'Men' : 'Women')
 const baseCrumbs = gender => [{ label: 'Home', to: `/${gender}` }, { label: genderLabel(gender), to: `/${gender}` }]
@@ -28,7 +29,7 @@ function categoryScope(gender, params, products) {
     crumbs: [...baseCrumbs(gender), ...crumbs],
     products: products.filter(product => product.categorySlug === category.slug
       && (!sub || product.subSlug === sub.slug) && (!leaf || product.leafSlug === leaf.slug)),
-    facets: ['brand', 'price', 'type'],
+    facets: facetsExcept('category'),
     subNav: !leaf ? { gender, parentSlugs: trail.map(node => node.slug), items: (sub ?? category).children } : null,
     banner: category.slug === 'korea-town' && !sub ? 'korea' : null,
   }
@@ -43,7 +44,7 @@ const RESOLVERS = {
       title: brand.name,
       crumbs: [...baseCrumbs(gender), { label: 'Brands', to: `/${gender}/brands` }, { label: brand.name }],
       products: products.filter(product => product.brandSlug === brand.slug),
-      facets: ['category', 'price', 'type'],
+      facets: facetsExcept('brand'),
       brand,
     }
   },
@@ -54,7 +55,7 @@ const RESOLVERS = {
       title: celebrity.name,
       crumbs: [...baseCrumbs(gender), { label: celebrity.name }],
       products: products.filter(product => product.celebritySlugs.includes(celebrity.slug)),
-      facets: ['category', 'brand', 'price'],
+      facets: facetsExcept(),
       celebrity,
     }
   },
@@ -62,13 +63,13 @@ const RESOLVERS = {
     title: 'Exclusive',
     crumbs: [...baseCrumbs(gender), { label: 'Exclusive' }],
     products: products.filter(product => product.exclusive),
-    facets: ['category', 'brand', 'price'],
+    facets: facetsExcept(),
   }),
   sets: (gender, params, products) => ({
     title: 'Sets & Mini Kits',
     crumbs: [...baseCrumbs(gender), { label: 'Sets & Mini Kits' }],
     products: products.filter(product => product.isSet),
-    facets: ['category', 'brand', 'price', 'type'],
+    facets: facetsExcept(),
   }),
   korea: (gender, params, products) => {
     const koreaBrands = new Set(BRANDS.filter(brand => brand.group === 'korea').map(brand => brand.slug))
@@ -76,7 +77,7 @@ const RESOLVERS = {
       title: 'Korean Brands',
       crumbs: [...baseCrumbs(gender), { label: 'Korean Brands' }],
       products: products.filter(product => koreaBrands.has(product.brandSlug)),
-      facets: ['category', 'brand', 'price'],
+      facets: facetsExcept(),
       banner: 'korea',
     }
   },
@@ -84,7 +85,7 @@ const RESOLVERS = {
     title: query ? `Search results for "${query}"` : 'Search',
     crumbs: [...baseCrumbs(gender), { label: 'Search' }],
     products: searchProducts(products, query),
-    facets: ['category', 'brand', 'price', 'type'],
+    facets: facetsExcept(),
   }),
 }
 

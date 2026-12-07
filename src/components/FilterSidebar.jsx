@@ -6,8 +6,10 @@ import { SearchIcon } from './Icons'
 
 function FacetBlock({ facetKey, products, selectedValues, onChange }) {
   const [term, setTerm] = useState('')
-  const options = facetOptions(products, facetKey)
-    .filter(option => option.label.toLowerCase().includes(term.toLowerCase()))
+  const allOptions = facetOptions(products, facetKey)
+  // Like the reference site, a filter only appears when the page has products for it.
+  if (!allOptions.length) return null
+  const options = allOptions.filter(option => option.label.toLowerCase().includes(term.toLowerCase()))
   const toggle = value => onChange(selectedValues.includes(value)
     ? selectedValues.filter(item => item !== value)
     : [...selectedValues, value])

@@ -18,43 +18,53 @@ const SORTERS = {
 export const sortProducts = (products, sortKey) =>
   (SORTERS[sortKey] ? [...products].sort(SORTERS[sortKey]) : products)
 
-export const PRICE_BUCKETS = [
-  { key: 'under-5', label: 'Under 5 KWD', test: price => price < 5 },
-  { key: '5-15', label: '5 - 15 KWD', test: price => price >= 5 && price < 15 },
-  { key: '15-30', label: '15 - 30 KWD', test: price => price >= 15 && price < 30 },
-  { key: '30-plus', label: '30 KWD & above', test: price => price >= 30 },
+const PRICE_BUCKETS = [
+  { key: 'under-5', label: 'Under 5 KWD', test: product => product.price < 5 },
+  { key: '5-15', label: '5 - 15 KWD', test: product => product.price >= 5 && product.price < 15 },
+  { key: '15-30', label: '15 - 30 KWD', test: product => product.price >= 15 && product.price < 30 },
+  { key: '30-plus', label: '30 KWD & above', test: product => product.price >= 30 },
 ]
 
-// Each facet knows how to read a product's value and label it.
+// Cumulative like the reference site: a 45% discount counts under 40%, 30%, 20% and 10% & above.
+const DISCOUNT_BUCKETS = [
+  ...[50, 40, 30, 20, 10].map(threshold => ({
+    key: `${threshold}-plus`, label: `${threshold}% & above`, test: product => product.discount >= threshold,
+  })),
+  { key: 'upto-10', label: 'Upto 10%', test: product => product.discount > 0 && product.discount < 10 },
+]
+
+const EXCLUSIVE_BUCKETS = [{ key: 'celebrity-exclusive', label: 'Celebrity Exclusive', test: product => product.exclusive }]
+
+const bucketFacet = (title, buckets) => ({
+  title,
+  buckets,
+  valuesOf: product => buckets.filter(bucket => bucket.test(product)).map(bucket => bucket.key),
+  labelOf: key => buckets.find(bucket => bucket.key === key)?.label ?? key,
+})
+
+// Each facet lists the values a product carries (one or several) and how to label them.
 export const FACETS = {
-  brand: { title: 'Brand', valueOf: product => product.brandSlug, labelOf: slug => getBrand(slug)?.name ?? slug },
-  category: { title: 'Category', valueOf: product => product.categorySlug, labelOf: categoryName },
-  price: {
-    title: 'Price',
-    valueOf: product => PRICE_BUCKETS.find(bucket => bucket.test(product.price))?.key,
-    labelOf: key => PRICE_BUCKETS.find(bucket => bucket.key === key)?.label ?? key,
-    keepOrder: true,
-  },
-  type: {
-    title: 'Type',
-    valueOf: product => (product.exclusive ? 'exclusive' : 'regular'),
-    labelOf: key => (key === 'exclusive' ? 'Exclusive' : 'Regular'),
-    keepOrder: true,
-  },
+  category: { title: 'Category', valuesOf: product => [product.categorySlug], labelOf: categoryName },
+  brand: { title: 'Brand', valuesOf: product => [product.brandSlug], labelOf: slug => getBrand(slug)?.name ?? slug },
+  price: bucketFacet('Price', PRICE_BUCKETS),
+  discount: bucketFacet('Discount', DISCOUNT_BUCKETS),
+  exclusive: bucketFacet('Exclusive', EXCLUSIVE_BUCKETS),
 }
+
+// Facets shown on a listing, minus the one the page is already scoped to (e.g. no Brand filter on a brand page).
+export const facetsExcept = scopedFacet => Object.keys(FACETS).filter(facetKey => facetKey !== scopedFacet)
 
 export function facetOptions(products, facetKey) {
   const facet = FACETS[facetKey]
   const counts = new Map()
   for (const product of products) {
-    const value = facet.valueOf(product)
-    if (value) counts.set(value, (counts.get(value) ?? 0) + 1)
+    for (const value of facet.valuesOf(product)) counts.set(value, (counts.get(value) ?? 0) + 1)
   }
   const options = [...counts].map(([value, count]) => ({ value, count, label: facet.labelOf(value) }))
-  if (facetKey === 'price') return PRICE_BUCKETS.map(bucket => options.find(option => option.value === bucket.key)).filter(Boolean)
-  return facet.keepOrder ? options : sortAlphabetically(options, option => option.label)
+  if (facet.buckets) return facet.buckets.map(bucket => options.find(option => option.value === bucket.key)).filter(Boolean)
+  return sortAlphabetically(options, option => option.label)
 }
 
 export const applyFilters = (products, selected) =>
   products.filter(product => Object.entries(selected).every(([facetKey, values]) =>
-    !values.length || values.includes(FACETS[facetKey].valueOf(product))))
+    !values.length || FACETS[facetKey].valuesOf(product).some(value => values.includes(value))))

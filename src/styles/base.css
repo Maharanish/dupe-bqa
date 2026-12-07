@@ -1,0 +1,87 @@
+:root {
+  --gold: #b19a45;
+  --gold-dark: #9a8436;
+  --red: #d0111b;
+  --ink: #111;
+  --muted: #777;
+  --line: #e6e6e6;
+  --soft: #f5f5f5;
+  --circle: #eeebe7;
+  --font: 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+  --serif: 'Playfair Display', Georgia, serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: var(--font); color: var(--ink); background: #fff; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 0; }
+input, select { font: inherit; }
+img, svg { display: block; }
+h1, h2, h3, h4, p { margin: 0; }
+
+.container { width: 100%; max-width: 1560px; margin: 0 auto; padding: 0 48px; }
+.muted { color: var(--muted); }
+.mobile-only { display: none !important; }
+.text-button { font-size: 14px; }
+.link-button { color: var(--gold); font-weight: 500; margin-top: 8px; }
+.icon-button { position: relative; display: inline-flex; align-items: center; justify-content: center; }
+.rotated { transform: rotate(180deg); }
+
+.btn-black, .btn-gold {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  background: #000; color: #fff; padding: 12px 34px; font-size: 15px; font-weight: 500; border-radius: 2px;
+  transition: background .2s;
+}
+.btn-black:hover { background: #333; }
+.btn-gold { background: var(--gold); padding: 10px 14px; font-weight: 700; border-radius: 4px; }
+.btn-gold:hover { background: var(--gold-dark); }
+.btn-block { width: 100%; }
+.btn-tall { padding: 18px; font-size: 16px; font-weight: 700; border-radius: 6px; }
+
+.qty { display: inline-flex; align-items: center; gap: 4px; }
+.qty button { width: 30px; height: 30px; border: 1px solid var(--line); font-size: 16px; }
+.qty span { min-width: 26px; text-align: center; font-size: 15px; }
+
+.stars { display: inline-flex; gap: 3px; }
+.star-on { color: var(--gold); }
+.star-off { color: #ddd; }
+
+.breadcrumbs { background: var(--soft); padding: 14px 0; font-size: 14px; }
+.crumb-sep { margin: 0 6px; color: #555; }
+.crumb a:hover { color: var(--gold); }
+.crumb--current { color: var(--gold); }
+
+.section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+.section-header h2 { font-size: 20px; font-weight: 400; letter-spacing: .2px; }
+.view-all { font-size: 13px; color: #555; background: var(--soft); padding: 5px 8px; }
+.view-all:hover { color: var(--gold); }
+
+.empty-state { padding: 60px 0; text-align: center; display: grid; justify-items: center; gap: 16px; color: #444; }
+.empty-state a:not(.btn-black) { color: var(--gold); }
+
+.toast {
+  position: fixed; left: 50%; bottom: 32px; transform: translateX(-50%); z-index: 400;
+  background: #111; color: #fff; padding: 12px 22px; border-radius: 4px; font-size: 14px; animation: rise .25s ease;
+}
+.back-to-top {
+  position: fixed; right: 28px; bottom: 28px; z-index: 150; width: 46px; height: 46px; border-radius: 50%;
+  background: var(--gold); color: #fff; display: grid; place-items: center; box-shadow: 0 4px 14px rgba(0,0,0,.15);
+}
+.page-loader { position: fixed; inset: 0; z-index: 300; background: rgba(255,255,255,.55); display: grid; place-items: center; pointer-events: none; }
+.loader-star { font-size: 48px; color: var(--gold); animation: spin 1s linear infinite; display: inline-block; }
+
+.drawer-backdrop, .modal-backdrop { position: fixed; inset: 0; z-index: 200; background: rgba(0,0,0,.45); animation: fade .2s; }
+.modal-backdrop { display: grid; place-items: center; padding: 20px; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes fade { from { opacity: 0; } }
+@keyframes rise { from { opacity: 0; transform: translate(-50%, 10px); } }
+@keyframes slide-in { from { transform: translateX(100%); } }
+@keyframes slide-in-left { from { transform: translateX(-100%); } }
+
+@media (max-width: 900px) {
+  .container { padding: 0 16px; }
+  .mobile-only { display: inline-flex !important; }
+  .desktop-only { display: none !important; }
+}

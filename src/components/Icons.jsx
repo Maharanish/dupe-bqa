@@ -19,6 +19,7 @@ export const ExpandIcon = props => <Svg {...props}><path d="M4 9V4h5M20 9V4h-5M4
 export const TrashIcon = props => <Svg {...props}><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6" /></Svg>
 export const ShareIcon = props => <Svg {...props}><circle cx="18" cy="5" r="2.5" /><circle cx="6" cy="12" r="2.5" /><circle cx="18" cy="19" r="2.5" /><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4" /></Svg>
 export const PlayIcon = props => <Svg filled {...props}><path d="M8 5v14l11-7L8 5Z" /></Svg>
+export const PlayCircleIcon = props => <Svg {...props}><circle cx="12" cy="12" r="9.5" /><path d="M10 8.5v7l5.5-3.5L10 8.5Z" fill="currentColor" /></Svg>
 export const PauseIcon = props => <Svg filled {...props}><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" /></Svg>
 export const ArrowUpIcon = props => <Svg {...props}><path d="M12 19V5M5 12l7-7 7 7" /></Svg>
 export const MenuIcon = props => <Svg {...props}><path d="M4 7h16M4 12h16M4 17h16" /></Svg>

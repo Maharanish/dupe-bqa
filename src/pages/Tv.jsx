@@ -4,7 +4,7 @@ import { CELEBRITIES, VIDEOS, getCelebrity, getVideo } from '../data/people'
 import { productsFor } from '../data/products'
 import { Breadcrumbs, SectionHeader, useGender } from '../components/Bits'
 import Carousel from '../components/Carousel'
-import { PauseIcon, PlayIcon, VolumeIcon } from '../components/Icons'
+import { PauseIcon, PlayIcon, SearchIcon, VolumeIcon } from '../components/Icons'
 import ProductCard from '../components/ProductCard'
 import VideoTile from '../components/VideoTile'
 import NotFound from './NotFound'
@@ -15,6 +15,7 @@ const crumbsFor = (gender, ...extra) => [{ label: 'Home', to: `/${gender}` }, { 
 export function TvIndex() {
   const gender = useGender()
   const [selected, setSelected] = useState([])
+  const [term, setTerm] = useState('')
   const withVideos = CELEBRITIES.filter(celebrity => VIDEOS.some(video => video.celebritySlug === celebrity.slug))
   const visible = VIDEOS.filter(video => !selected.length || selected.includes(video.celebritySlug))
   const toggle = slug => setSelected(selected.includes(slug) ? selected.filter(item => item !== slug) : [...selected, slug])
@@ -25,13 +26,15 @@ export function TvIndex() {
         <aside className="filter-sidebar">
           <section className="facet">
             <h3>Celebrity</h3>
-            <button type="button" className="facet-clear" onClick={() => setSelected([])}>Clear All</button>
-            <ul className="facet-options">
-              {withVideos.map(celebrity => (
+            <label className="tv-search">
+              <input value={term} onChange={event => setTerm(event.target.value)} placeholder="Search by Celebrity" />
+              <SearchIcon size={22} />
+            </label>
+            <ul className="tv-celebrity-list">
+              {withVideos.filter(celebrity => celebrity.name.toLowerCase().includes(term.toLowerCase())).map(celebrity => (
                 <li key={celebrity.slug}><label>
                   <input type="checkbox" checked={selected.includes(celebrity.slug)} onChange={() => toggle(celebrity.slug)} />
-                  <span className="facet-label">{celebrity.name}</span>
-                  <span className="facet-count">{VIDEOS.filter(video => video.celebritySlug === celebrity.slug).length}</span>
+                  {celebrity.name} ({VIDEOS.filter(video => video.celebritySlug === celebrity.slug).length})
                 </label></li>
               ))}
             </ul>
@@ -91,10 +94,6 @@ export function TvVideo() {
             <Carousel perView={5}>{featured.map(product => <ProductCard key={product.id} product={product} compact />)}</Carousel>
           </section>
         )}
-        <section className="home-section">
-          <SectionHeader title="MORE VIDEOS" to={`/${gender}/tv`} />
-          <Carousel perView={4}>{VIDEOS.filter(other => other.slug !== video.slug).map(other => <VideoTile key={other.slug} video={other} />)}</Carousel>
-        </section>
       </div>
     </div>
   )
